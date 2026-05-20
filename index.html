@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feelytics</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="canvas-bg"></canvas>
+
+<header>
+  <h1>Feel<em>ytics</em></h1>
+  <div style="display: flex; gap: 1.5rem; align-items: flex-end;">
+    <button id="toggle-panels">Hide panels</button>
+    <p>Write how you feel<br>See it differently</p>
+  </div>
+</header>
+
+<main>
+  <div class="panel">
+    <div class="panel-label">Your entry</div>
+    <textarea id="text-input" placeholder="Tell me how your day went, what you feel right now..." rows="6"></textarea>
+    <div class="btn-row">
+      <button id="analyze-btn">Analyze →</button>
+      <button id="clear-btn">Clear</button>
+    </div>
+    <div id="status"></div>
+    <div id="key-row">
+      <label>Gemini API key</label>
+      <input id="api-key-input" type="password" placeholder="AIza... (optional, for better AI advice)">
+    </div>
+    <div id="key-row">
+      <label>HuggingFace token</label>
+      <input id="hf-token-input" type="password" placeholder="hf_... (optional)">
+    </div>
+  </div>
+
+  <div class="panel" id="emotions-panel">
+    <div class="panel-label">Detected emotions</div>
+    <div id="bars-container"></div>
+    <div id="dominant-tag" class="dominant-tag"></div>
+  </div>
+
+  <div id="advice-panel">
+    <div class="panel-label">Tip</div>
+    <div id="advice-text"></div>
+  </div>
+</main>
+
+<footer>Feelytics · HuggingFace + OpenAI · student project</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
